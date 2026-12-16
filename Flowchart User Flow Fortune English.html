@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Flowchart User Flow Fortune English</title>
+<meta name="claude:search" content="Flowchart user flow sistem kursus bahasa Inggris Fortune English dengan simbol standar: terminator, proses, input output, dokumen, dan keputusan belah ketupat. Satu diagram per peran dan proses: peserta, admin, koordinator, mentor, orang tua. Mirip diagram alir pengembang perangkat lunak.">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f6f5f1;--card:#fff;--ink:#1d2433;--mut:#667085;--line:#d5d9e0;--acc:#1f5fbf;--accbg:#e6efff;--dec:#b45309;--decbg:#fff4e0;--ok:#0f7a4d;--okbg:#e3f6ec;--pg:#f0ecff;--pgl:#6b4fc9;--cbg:#e0f5f5;--cl:#0e7490}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14171d;--card:#1d222b;--ink:#e8ebf0;--mut:#9aa3b2;--line:#363d4a;--acc:#7fb0ff;--accbg:#1c2c47;--dec:#f5b25c;--decbg:#3a2b14;--ok:#5fd29b;--okbg:#14352a;--pg:#2a2547;--pgl:#b7a5ff;--cbg:#12353a;--cl:#67d4e8}}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px);color-scheme:light dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header,main{max-width:1000px;margin:auto;padding:0 20px}
+header{padding-top:26px}
+h1{margin:0 0 6px;font-size:25px}
+h2{margin:18px 0 4px;font-size:19px}
+p{margin:0;color:var(--mut)}
+.leg{display:flex;flex-wrap:wrap;gap:14px;margin:14px 0;padding:10px 14px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.leg div{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mut)}
+nav{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5;max-width:1000px;margin:auto;padding:8px 20px;display:flex;gap:7px;flex-wrap:wrap}
+nav button{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:7px 13px;border-radius:18px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+nav button[aria-pressed="true"]{background:var(--acc);color:#fff;border-color:var(--acc)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) nav button[aria-pressed="true"]{color:#0b1220}}
+.wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;margin:12px 0 40px;padding:8px}
+svg{display:block;margin:auto}
+svg .t{fill:var(--okbg);stroke:var(--ok)}svg .p{fill:var(--accbg);stroke:var(--acc)}svg .i{fill:var(--pg);stroke:var(--pgl)}svg .c{fill:var(--cbg);stroke:var(--cl)}svg .d{fill:var(--decbg);stroke:var(--dec)}
+svg .t,svg .p,svg .i,svg .c,svg .d{stroke-width:1.8}
+svg text{fill:var(--ink);font:13px system-ui,sans-serif;text-anchor:middle}
+svg text.l{font-size:12px;font-weight:700;text-anchor:start}
+svg .ln{stroke:var(--mut);stroke-width:1.6;fill:none}
+svg .ar{fill:var(--mut)}
+@media print{nav{display:none}}
+</style>
+</head>
+<body>
+<header>
+<h1>Flowchart User Flow Fortune English</h1>
+<p>Diagram alir per peran dan proses, disusun dari Product Requirement Design (draf 15 Desember 2026). Kode K (mis. K21) adalah keputusan terbuka di PRD bagian 11.</p>
+<div class="leg" id="leg"></div>
+</header>
+<nav id="tabs"></nav>
+<main id="out"></main>
+<script>
+// [tipe, teks, teks jalur Tidak, tujuan]  tipe: S terminator, P proses, I input/output, C dokumen, D keputusan; tujuan: indeks langkah atau "E" (berakhir)
+var F=[
+{id:"peserta-daftar",n:"Peserta: Daftar",t:"Peserta: pendaftaran dan pembayaran",r:"Rujukan PRD: WEB-2, PLT-1, PLT-5, DAF-1 sampai DAF-8, KEU-3, KEU-5, KEU-8",d:[
+["S","Mulai: calon peserta membuka Web Profil"],
+["P","Melihat program, level, dan biaya"],
+["I","Mengikuti placement test (offline)"],
+["P","Sistem mencatat skor, level awal, dan kode PT"],
+["I","Mengisi formulir pendaftaran"],
+["I","Memilih jalur, program, metode, kelas, paket"],
+["D","Kelas masih ada kursi?","Pilih kelas lain",5],
+["D","Tata tertib disetujui?","Tidak bisa submit, kembali ke formulir",4],
+["P","Sistem menerbitkan no. registrasi dan ID member"],
+["C","Invoice terbit (Menunggu Pembayaran)"],
+["I","Transfer dan unggah bukti bayar"],
+["D","Admin keuangan: bukti valid?","Unggah ulang bukti",10],
+["C","Status Aktif dan kwitansi terbit"],
+["S","Selesai: peserta Aktif"]]},
+{id:"peserta-belajar",n:"Peserta: Belajar",t:"Peserta: belajar, perpanjangan, dan naik level",r:"Rujukan PRD: PRG-1, PRG-5, PRG-6, PRG-7, KEU-7, K10, K21",d:[
+["S","Mulai: peserta berstatus Aktif"],
+["P","Membuka portal: jadwal, kehadiran, laporan"],
+["P","Mengikuti sesi P1 sampai P8"],
+["P","P7: sistem menerbitkan invoice siklus berikutnya"],
+["D","Lunas paling lambat P8?","Tindak lanjut belum ditetapkan (K21)","E"],
+["C","P8: raport bulanan tersedia"],
+["D","Sudah sesi 24?","Mulai siklus bulan berikutnya",2],
+["P","Ujian Kenaikan Level (P24)"],
+["D","Hadir minimal 75% dan rata-rata minimal 75?","Belum naik level (K10)","E"],
+["C","Sertifikat CEFR terbit, naik level"],
+["S","Selesai"]]},
+{id:"admin-pmb",n:"Admin PMB",t:"Admin PMB dan Front Office",r:"Rujukan PRD: DSB-3, PLT-5, DAF-6, DAF-8, KLS-1, KLS-8, ORT-4",d:[
+["S","Mulai: Admin PMB login"],
+["P","Dashboard: prospek dan member menunggu bayar"],
+["P","Memeriksa pendaftar dan hasil tes"],
+["D","Level awal sudah sesuai?","Ubah level dan catat alasan",4],
+["P","Mengatur kelas: buat atau pindah kelas"],
+["D","Kapasitas kelas cukup?","Pilih kelas lain",4],
+["I","Mengirim pesan WhatsApp ke wali"],
+["C","Mengunduh formulir PMB (PDF)"],
+["S","Selesai"]]},
+{id:"admin-keuangan",n:"Admin Keuangan",t:"Admin Keuangan",r:"Rujukan PRD: KEU-3, KEU-5, KEU-7, KEU-8, KEU-9",d:[
+["S","Mulai: Admin Keuangan login"],
+["P","Membuka daftar invoice Menunggu Pembayaran"],
+["P","Memeriksa bukti transfer"],
+["D","Bukti valid?","Minta peserta unggah ulang","E"],
+["C","Status Lunas dan kwitansi PDF terbit"],
+["P","Memantau invoice belum lunas (P7, P8)"],
+["I","Mencatat pembayaran tunai manual"],
+["C","Ekspor buku kas (CSV)"],
+["S","Selesai"]]},
+{id:"koordinator",n:"Koordinator",t:"Koordinator Akademik dan Pimpinan",r:"Rujukan PRD: MOD-1, MOD-2, PRG-3, PRG-5, PRG-6, ORT-1",d:[
+["S","Mulai: Koordinator login"],
+["P","Mengelola kurikulum, modul, dan LKPD"],
+["P","Membuka raport menunggu persetujuan"],
+["D","Raport layak?","Kembali ke mentor untuk revisi","E"],
+["C","Raport terkirim ke orang tua lewat link"],
+["P","P24: memeriksa syarat naik level"],
+["D","Syarat terpenuhi?","Sertifikat tidak diterbitkan","E"],
+["P","Pimpinan menandatangani sertifikat"],
+["C","Sertifikat PDF diterbitkan"],
+["S","Selesai"]]},
+{id:"admin-pengaturan",n:"Pengaturan",t:"Admin: pengaturan sistem",r:"Rujukan PRD: KEU-1, ORT-3, DSB-4, K9",d:[
+["S","Mulai: Admin membuka menu Pengaturan"],
+["I","Mengubah tarif, diskon, dan bobot nilai"],
+["I","Mengedit template WhatsApp"],
+["I","Mengisi identitas lembaga untuk kop dokumen"],
+["D","Data sudah benar?","Perbaiki isian",1],
+["P","Perubahan langsung berlaku di formulir dan invoice"],
+["I","Menerbitkan pengumuman"],
+["S","Selesai"]]},
+{id:"mentor-daftar",n:"Mentor: Daftar",t:"Mentor: pendaftaran",r:"Rujukan PRD: DAF-9 sampai DAF-11, K13. Bagian ini usulan, belum ada di Reference.",d:[
+["S","Mulai: calon mentor membuka Web Profil"],
+["I","Mengisi formulir mentor"],
+["I","Mengikuti tes micro teaching"],
+["D","Hasil penilaian diterima?","Pendaftaran ditolak","E"],
+["P","Sistem membuat akun mentor"],
+["S","Selesai: mentor siap mengajar"]]},
+{id:"mentor-mengajar",n:"Mentor: Mengajar",t:"Mentor: mengajar dan evaluasi bulanan",r:"Rujukan PRD: KLS-4 sampai KLS-6, MOD-8, MTR-5, PRG-1, PRG-3, ORT-2",d:[
+["S","Mulai: mentor login"],
+["P","Melihat jadwal dan daftar siswa"],
+["P","Membuka modul, PPT, dan LKPD sesi"],
+["I","Mengisi absensi H / I / A"],
+["P","Izin sah dibuatkan kelas pengganti, izin kedua dihitung alfa"],
+["I","Mengisi laporan harian (4 skor dan catatan)"],
+["C","Laporan terkirim ke orang tua lewat link"],
+["D","Sudah sesi P8 (akhir bulan)?","Lanjut sesi berikutnya",2],
+["I","Mengisi nilai Monthly Assessment dan raport"],
+["P","Raport diajukan ke koordinator akademik"],
+["S","Selesai"]]},
+{id:"orang-tua",n:"Orang Tua",t:"Orang tua atau wali (tanpa akun)",r:"Rujukan PRD: ORT-1, ORT-2, ORT-5, KEU-5",d:[
+["S","Mulai: menerima pesan WhatsApp"],
+["I","Membuka link di ponsel (tanpa login)"],
+["D","Link masih berlaku?","Minta admin kirim link baru","E"],
+["C","Halaman anak: laporan, raport, tagihan, sertifikat"],
+["D","Ada tagihan?","Hanya melihat laporan",6],
+["I","Transfer dan kirim bukti ke admin"],
+["C","Mengunduh PDF raport, kwitansi, atau sertifikat"],
+["S","Selesai"]]}
+];
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function wrap(s,n){var l=[],c="";s.split(" ").forEach(function(x){if(c&&(c+" "+x).length>n){l.push(c);c=x}else c=c?c+" "+x:x});l.push(c);return l}
+function shape(t,x,y,w,h){
+if(t=="S")return '<rect class="t" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+h/2+'"/>';
+if(t=="P")return '<rect class="p" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="4"/>';
+if(t=="I")return '<polygon class="i" points="'+[x+14,y,x+w,y,x+w-14,y+h,x,y+h]+'"/>';
+if(t=="C")return '<path class="c" d="M'+x+' '+y+'h'+w+'v'+(h-10)+'c'+[-w*.17,14,-w*.33,-14,-w*.5,0]+'c'+[-w*.17,14,-w*.33,-14,-w*.5,0]+'z"/>';
+return '<polygon class="d" points="'+[x+w/2,y,x+w,y+h/2,x+w/2,y+h,x,y+h/2]+'"/>'}
+function txt(ln,cx,c){return ln.map(function(s,i){return '<text x="'+cx+'" y="'+(c-(ln.length-1)*8+4+i*16)+'">'+esc(s)+'</text>'}).join("")}
+function draw(f){
+var cx=175,nw=250,dw=270,sx=335,sw=200,gap=44,y=24,L=[],o="",k=0,mx0=sx+sw+18;
+f.d.forEach(function(a){var t=a[0],ln=wrap(a[1],t=="D"?18:30),h=t=="S"?40:t=="D"?Math.max(88,ln.length*16+58):Math.max(46,ln.length*16+22);
+L.push({a:a,t:t,ln:ln,h:h,w:t=="D"?dw:nw,y:y,c:y+h/2});y+=h+gap});
+var H=y-gap+24,W=mx0+16*f.d.length+20;
+f.d.forEach(function(a,i){var n=L[i],nx=L[i+1];
+o+=shape(n.t,cx-n.w/2,n.y,n.w,n.h)+txt(n.ln,cx,n.c);
+if(nx)o+='<path class="ln" d="M'+cx+' '+(n.y+n.h)+'V'+(nx.y-1)+'" marker-end="url(#ar)"/>'+(n.t=="D"?'<text class="l" x="'+(cx+8)+'" y="'+(n.y+n.h+16)+'">Ya</text>':"");
+if(n.t=="D"){var sl=wrap(a[2],24),sh=sl.length*16+16,end=a[3]=="E",ex=cx+dw/2;
+o+='<path class="ln" d="M'+ex+' '+n.c+'H'+(sx-1)+'" marker-end="url(#ar)"/><text class="l" x="'+(ex+8)+'" y="'+(n.c-7)+'">Tidak</text>'
++shape(end?"S":"P",sx,n.c-sh/2,sw,sh)+txt(sl,sx+sw/2,n.c);
+if(!end){var tg=L[a[3]],m=mx0+16*(k++),ty=tg.y-14;
+o+='<path class="ln" d="M'+(sx+sw)+' '+n.c+'H'+m+'V'+ty+'H'+cx+'V'+(tg.y-1)+'" marker-end="url(#ar)"/>'}}});
+return '<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" role="img" aria-label="'+esc(f.t)+'"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ar" d="M0 0L10 5L0 10z"/></marker></defs>'+o+'</svg>'}
+var leg=document.getElementById("leg");
+[["S","Terminator: mulai / selesai"],["P","Proses / aksi"],["I","Input / output pengguna"],["C","Dokumen / keluaran PDF"],["D","Keputusan (Ya / Tidak)"]].forEach(function(e){
+var d=document.createElement("div");d.innerHTML='<svg viewBox="0 0 72 38" width="60" height="32">'+shape(e[0],3,3,66,32)+'</svg>'+e[1];leg.appendChild(d)});
+var T=document.getElementById("tabs"),O=document.getElementById("out");
+function show(i){
+T.querySelectorAll("button").forEach(function(b,j){b.setAttribute("aria-pressed",j==i)});
+var f=F[i];O.innerHTML='<h2>'+esc(f.t)+'</h2><p>'+esc(f.r)+'</p><div class="wrap">'+draw(f)+'</div>';
+history.replaceState(null,"","#"+f.id)}
+F.forEach(function(f,i){var b=document.createElement("button");b.textContent=f.n;b.onclick=function(){show(i)};T.appendChild(b)});
+var h=location.hash.slice(1),s=0;F.forEach(function(f,i){if(f.id==h)s=i});show(s);
+</script>
+</body>
+</html>
